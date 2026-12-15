@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="550" height="330" viewBox="0 0 550 330">
+<title>My CAN test setup at Invariance Automation</title>
+<defs>
+  <pattern id="paper" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14V0H14" fill="none" stroke="#467197" stroke-width=".6" opacity=".32"/></pattern>
+  <pattern id="socket" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.4" fill="#f5db9e"/><circle cx="5" cy="5" r="1.8" fill="#192538"/></pattern>
+  <pattern id="pin" width="5" height="4" patternUnits="userSpaceOnUse"><path d="M2 0V6" stroke="#ede7d0" stroke-width="2.8"/></pattern>
+  <g id="chip"><path d="M-20-25h40v50h-40z" fill="url(#pin)"/><path transform="rotate(90)" d="M-20-25h40v50h-40z" fill="url(#pin)"/><rect width="42" height="42" x="-21" y="-21" rx="3" fill="#17212d"/><circle cx="-15" cy="-15" r="1.6" fill="#dadbd4"/></g>
+  <g id="cap"><rect width="12" height="6" rx="1" fill="#d9dcce"/><rect x="2" width="8" height="6" fill="#ad8754"/></g>
+  <g id="usb"><rect x="-4" width="29" height="35" rx="2" fill="#c4c8cb" stroke="#14233b"/><path d="M-1 4v27M6 7h6m-6 21h6" stroke="#575b5d" stroke-width="3"/></g>
+  <g id="module">
+    <rect width="64" height="44" rx="3" fill="#183152"/><rect x="3" y="3" width="58" height="38" rx="2" stroke="#ede9db" fill="none" stroke-width=".7"/>
+    <rect x="10" y="9" width="20" height="26" fill="#131822"/>
+    <path d="M7 13h6m-6 6h6m-6 6h6m-6 6h6m14-18h6m-6 6h6m-6 6h6m-6 6h6" stroke="#ded8c5" stroke-width="3"/>
+    <path d="M42 7h22v30H42z" fill="#729b87"/><circle cx="53" cy="15" r="5" fill="#eae1c4"/><circle cx="53" cy="29" r="5" fill="#eae1c4"/><path d="M50 12l6 6m-6 8 6 6" stroke="#26393b" stroke-width="1.5"/>
+  </g>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l8 4-8 4" fill="none" stroke="#20304d" stroke-width="1.5"/></marker>
+</defs>
+<rect width="550" height="330" fill="#f4f0df"/><rect width="550" height="330" fill="url(#paper)"/>
+<g font-family="Menlo,monospace" fill="#223751" font-size="12">
+<text x="22" y="26">CAN1 / 500 kbps</text><text x="529" y="26" text-anchor="end">23.06.26</text>
+<g fill="none" stroke-width="3">
+<path stroke="#253956" d="M145 134C138 208 64 141 74 221M461 135C470 178 493 153 455 211M149 227C200 229 263 256 333 238S377 229 410 229"/>
+<path stroke="#c14e2d" d="M156 131C153 221 69 151 83 239M470 133C490 195 503 180 462 239M149 213C226 214 276 242 335 221S381 215 410 215"/>
+</g>
+<g transform="translate(46,75)">
+<rect width="190" height="70" rx="4" fill="#286364"/><rect x="5" y="2" width="180" height="8" fill="url(#socket)"/><rect x="5" y="60" width="180" height="10" fill="url(#socket)"/>
+<use href="#usb" y="17"/><use href="#chip" x="81" y="35"/><use href="#cap" x="37" y="15"/><use href="#cap" x="37" y="24"/><use href="#cap" x="37" y="33"/>
+<rect x="126" y="19" width="24" height="26" rx="2" fill="#172334"/><rect x="159" y="13" width="30" height="44" rx="3" fill="#b9c0b9"/><circle cx="116" cy="21" r="4" fill="#facc62"/><text x="79" y="39" text-anchor="middle" fill="#f9ead1" font-size="9">NXP</text><text x="112" y="55" fill="#eee7cc" font-size="8">TEENSY 4.1</text>
+</g>
+<g transform="translate(312,79)">
+<rect width="200" height="60" rx="3" fill="#295c92"/><rect width="200" height="10" fill="url(#socket)"/><rect y="50" width="200" height="10" fill="url(#socket)"/>
+<use href="#usb" y="12"/><use href="#chip" transform="translate(98 30) rotate(45) scale(.69)"/>
+<rect x="42" y="12" width="16" height="36" rx="3" fill="#17212d"/><rect x="136" y="20" width="29" height="13" rx="5" fill="#cad2ca"/><use href="#cap" x="62" y="16"/><use href="#cap" x="122" y="37"/>
+<circle cx="179" cy="25" r="6" fill="#deb85a"/><path d="M190 19h16m-16 8h16m-16 8h16m-16 8h16" stroke="#cfad55" stroke-width="3"/>
+</g>
+<use href="#module" x="85" y="198"/><use href="#module" transform="translate(410 198) scale(-1 1) translate(-64 0)"/>
+<g font-family="Georgia,serif" font-style="italic" font-size="19"><text x="84" y="62">Teensy 4.1</text><text x="328" y="62">STM32F103</text><text x="279" y="176" text-anchor="middle" fill="#ae411d">≈ 60 Ω</text><text x="85" y="267" font-size="16">MCP2551</text><text x="410" y="267" font-size="16">MCP2551</text></g>
+<path d="M265 182q-24 5-23 32m52-32q19 16 11 52" fill="none" stroke="#20304d" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="22" y="308">M155 L1 D0 S300</text><path d="M153 303h77" stroke="#20304d" marker-end="url(#arr)"/><text x="252" y="308">ID 0x101</text><text x="529" y="308" text-anchor="end" fill="#ac331c">10 00 2C 01</text>
+</g></svg>

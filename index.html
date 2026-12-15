@@ -6,28 +6,42 @@
   <meta name="description" content="Arpan Kailash Gupta, Electrical Engineering at VJTI Mumbai. Projects in embedded systems, CAN motion control, motor drives and real-time simulation.">
   <meta name="theme-color" content="#f4f3ed">
   <meta property="og:title" content="Arpan Kailash Gupta — Electrical & Embedded Systems">
-  <meta property="og:description" content="Embedded systems, motor control, and the software that connects them. Explore my engineering projects and experience.">
+  <meta property="og:description" content="I’m Arpan, an electrical engineering student at VJTI Mumbai. Here are my motor experiments, notes from Kanpur and a little synthesizer you can play.">
   <meta property="og:type" content="website">
+  <link rel="preload" as="image" href="mumbai.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
   <script src="theme.js"></script>
   <script defer src="instruments.js"></script>
   <script src="script.js" defer></script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
-<header class="header"><a class="brand" href="#" aria-label="Arpan Gupta home">ag<span>.</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a><button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">Dark theme</button></nav></header>
+<header class="header"><a class="brand" href="index.html" aria-label="Arpan Kailash Gupta home"><svg aria-hidden="true" width="38" height="30" viewBox="0 0 42 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6"><path d="M2 15h3c5 0 4-12 9-12s5 24 11 24 5-12 10-12h5"/><path d="M9 22h10M24 8h9"/></svg>Arpan Kailash Gupta</a><nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#experience">Internship</a><a href="#music">Music</a><a href="#about">About</a><a class="contact-nav" href="#contact">Contact</a><button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">Dark theme</button></nav></header>
 <main id="main">
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="eyebrow">Electrical engineering · VJTI Mumbai</p>
-      <h1 id="hero-title">Arpan<br>Kailash Gupta<span>.</span></h1>
-      <p class="intro">I write firmware for machines and simulate how they behave when things go wrong. I also play the synthesizer.</p>
+  <section class="sky" aria-labelledby="hero-title">
+    <div class="hero-copy wrap">
+      <h1 id="hero-title">Hi, I’m <em>Arpan.</em></h1>
+      <p class="intro">I’m a third-year electrical engineering student at VJTI Mumbai. I grew up in Faridabad, play the synthesizer and write firmware that makes motors move.</p>
       <div class="hero-actions">
-        <a class="button dark" href="#work">Try my projects <span aria-hidden="true">↓</span></a>
-        <a class="text-link" href="https://github.com/arpan130781" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="text-link" href="#work">See my projects ↓</a>
+        <a class="text-link" href="https://github.com/arpan130781">GitHub ↗</a>
         <a class="text-link" href="https://www.linkedin.com/in/arpan-kailash-gupta-a598762a1/">LinkedIn ↗</a>
       </div>
     </div>
+    <button type="button" class="orbit" aria-label="Play a sargam phrase in the sky" title="Play a sargam phrase" aria-pressed="false"><span>Play the stars</span></button>
+    <div class="starlight" aria-hidden="true"></div>
+  </section>
+  <section class="music wrap" id="music" aria-labelledby="music-title">
+    <div class="lesson">
+      <h2 id="music-title">Sa, Re, <em>Ga.</em></h2>
+      <p>I have a senior diploma in Indian classical music. My instrument is the synthesizer. Here’s a little exercise you can try with three fingers.</p>
+      <p>Start on <i>Sa</i> and play three notes in a row. Move one key to the right and repeat. I’ve set <i>Sa</i> to C, so you can stay on the white keys.</p>
+      <div class="exercise"><span id="score">Sa Re Ga &nbsp; Re Ga Ma &nbsp; Ga Ma Pa</span>
+        <button id="phrase" type="button" aria-pressed="false">Play exercise</button>
+        <span id="lesson-status" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="instrument">
     <div class="synth" aria-label="Playable synthesizer" role="group">
       <div class="synth-head"><b>AG–8</b><span>Waveform monitor</span><button id="pause" type="button">Pause trace</button></div>
       <div class="display">
@@ -43,58 +57,87 @@
       <div id="keyboard" aria-label="Play notes" role="group"></div>
       <p class="hint">Play a key or use A S D F G H J K</p>
     </div>
+
+    </div>
+  </section>
+  <section class="wrap fieldnote" id="experience" aria-labelledby="kanpur-title">
+    <div class="note-caption">Invariance Automation Pvt. Ltd. &nbsp; / &nbsp; Kanpur, May–June 2026</div>
+    <div class="story">
+      <div class="story-copy">
+        <h2 id="kanpur-title">Two boards and a <em>very quiet bus.</em></h2>
+        <p>I spent weeks of my internship trying to get two boards to talk to each other. The Teensy 4.1 was supposed to send commands over a CAN bus. The STM32 wasn’t picking them up.</p>
+        <p>I measured about 60 Ω across the two wires with the power off. With the bus idle, both lines sat near 2.5 V. Both readings were what I expected. The oscilloscope didn’t settle it either.</p>
+        <p>Comparing the code with a working example finally turned up a gap in how I’d initialised the Teensy’s CAN driver. On 23 June, I sent a command through Marlin and the solenoid switched.</p>
+        <p>One thing I’d still like to pin down is why sending the same command repeatedly could sometimes lock things up.</p>
+        <a class="text-link" href="project-can-control.html">How I traced the fault →</a>
+      </div>
+      <figure class="bench">
+        <img src="bench.svg" width="550" height="330" alt="Sketch of the Teensy and STM32 boards, each connected to a transceiver, with two CAN wires running between them.">
+        <figcaption><span>My test setup, simplified</span><a href="https://github.com/arpan130781/Can_Based_Control">June test log ↗</a></figcaption>
+      </figure>
+    </div>
+    <p class="work-credit">Embedded systems &amp; firmware intern at Invariance Automation, an IIT Kanpur-incubated company. I also demonstrated FlexoAlign Studio to a customer at Kanpur Plastipack.</p>
   </section>
   <section class="work wrap section" id="work">
     <div class="section-heading">
       <h2>Projects</h2>
-      <p>Try a simplified model, then explore the full build.</p>
+      <p>I’ve pulled out one small experiment from each project for you to try.</p>
     </div><div class="filters" role="group" aria-label="Filter projects"><button class="active" data-filter="all" aria-pressed="true">All work <span>06</span></button><button data-filter="embedded" aria-pressed="false">Embedded</button><button data-filter="control" aria-pressed="false">Control & drives</button><button data-filter="simulation" aria-pressed="false">Simulation</button></div><p id="filter-status" class="sr-only" role="status" aria-live="polite">Showing all 6 projects</p>
   <div class="projects">
     <article class="project featured" data-category="embedded control">
       <div class="project-body">
         <div class="project-meta"><span>EMBEDDED / FIRMWARE</span><span class="status">Hardware tested</span></div>
         <h3>CAN-based motion control</h3>
-        <p>Encode a feeder command on the Teensy 4.1 and follow the bytes to the STM32 over a 500 kbps CAN bus.</p>
+        <p>I spent part of my summer in Kanpur getting a Teensy and an STM32 to talk to each other. Here’s what a request for 300 rpm looks like by the time it reaches the second board.</p>
         <div class="lab" data-model="can-control"></div>
         <div class="project-actions"><a class="project-link" href="https://github.com/arpan130781/Can_Based_Control" target="_blank" rel="noopener noreferrer">Explore repository <span>↗</span></a><a class="detail-link" href="project-can-control.html" aria-label="Read about CAN-based motion control">Full guide <span aria-hidden="true">→</span></a></div></div></article>
     <article class="project" data-category="embedded simulation">
       <div class="project-body">
         <div class="project-meta"><span>REAL-TIME SYSTEMS</span><span class="status">Virtual prototyping</span></div>
         <h3>ChronosRT</h3>
-        <p>Watch a virtual enclosure warm up. See how a cooling controller responds when the sensor freezes or disconnects.</p>
+        <p>A temperature reading of 35 °C looks pretty good if the target is 35 °C. It looks a lot less convincing if it stays there after I turn up the heat.</p>
         <div class="lab" data-model="chronosrt"></div>
         <div class="project-actions"><a class="project-link" href="https://github.com/arpan130781/ChronosRT" target="_blank" rel="noopener noreferrer">Explore repository <span>↗</span></a><a class="detail-link" href="project-chronosrt.html" aria-label="Read about ChronosRT">Full guide <span aria-hidden="true">→</span></a></div></div></article>
     <article class="project" data-category="control simulation">
       <div class="project-body">
         <div class="project-meta"><span>MOTOR CONTROL</span><span class="status">Software-in-the-loop</span></div>
         <h3>Sensorless FOC</h3>
-        <p>Introduce an error in one current sensor and recover the missing phase from the other two measurements.</p>
+        <p>I added 2 A to one sensor reading in a motor simulation. The speed plot barely moved. The current trace tells a different story, so that’s the one I’ve put here.</p>
         <div class="lab" data-model="sensorless-foc"></div>
         <div class="project-actions"><a class="project-link" href="https://github.com/arpan130781/Sensorless_FOC_Fault_Tolerant_Observer_for_Motors" target="_blank" rel="noopener noreferrer">Explore repository <span>↗</span></a><a class="detail-link" href="project-sensorless-foc.html" aria-label="Read about Sensorless FOC">Full guide <span aria-hidden="true">→</span></a></div></div></article>
     <article class="project" data-category="control simulation">
       <div class="project-body">
         <div class="project-meta"><span>POWER ELECTRONICS</span><span class="status">Simulation & firmware</span></div>
         <h3>Predictive motor control</h3>
-        <p>Choose a target current and see which of eight inverter states the controller picks for the next sample.</p>
+        <p>My motor controller makes a decision every 50 microseconds. I’ve slowed it down to one decision here so you can see why it sometimes keeps the same switch positions.</p>
         <div class="lab" data-model="predictive-control"></div>
         <div class="project-actions"><a class="project-link" href="https://github.com/arpan130781/pmsm_fcs_mpc_control" target="_blank" rel="noopener noreferrer">Explore repository <span>↗</span></a><a class="detail-link" href="project-predictive-control.html" aria-label="Read about Predictive motor control">Full guide <span aria-hidden="true">→</span></a></div></div></article>
     <article class="project" data-category="control simulation">
       <div class="project-body">
         <div class="project-meta"><span>ENERGY & SECURITY</span><span class="status">Research simulation</span></div>
         <h3>Secure smart charging</h3>
-        <p>Allocate power to EVs on a shared feeder. Compare the meter reading with the actual load and try a conservative limit.</p>
+        <p>In my EV charging simulation, a plan can look perfectly reasonable on a meter and still overload the line. Here I’ve made the meter under-report the building load by 25 kW.</p>
         <div class="lab" data-model="secure-charging"></div>
         <div class="project-actions"><a class="project-link" href="https://github.com/arpan130781/Secure_Smart_Charging" target="_blank" rel="noopener noreferrer">Explore repository <span>↗</span></a><a class="detail-link" href="project-secure-charging.html" aria-label="Read about Secure smart charging">Full guide <span aria-hidden="true">→</span></a></div></div></article>
     <article class="project" data-category="embedded">
       <div class="project-body">
         <div class="project-meta"><span>SIGNAL PROCESSING</span><span class="status">In development</span></div>
         <h3>REQUIEM</h3>
-        <p>Listen to a synthesizer through interference. Try a simple filter to hear the trade-off between clarity and noise reduction.</p>
+        <p>I borrowed a few notes from the keyboard above for a listening test. Turn the cutoff down. The buzz gets quieter, but what happens to the tune?</p>
         <div class="lab" data-model="requiem"></div>
         <div class="project-actions"><a class="project-link" href="https://github.com/arpan130781/REQUIEM" target="_blank" rel="noopener noreferrer">Explore repository <span>↗</span></a><a class="detail-link" href="project-requiem.html" aria-label="Read about REQUIEM">Full guide <span aria-hidden="true">→</span></a></div></div></article>
-  </div><div class="work-footer"><span>More experiments live on GitHub, including FairPrice.</span><a class="text-link" href="https://github.com/arpan130781?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories ↗</a></div></section>
-  <section class="experience section" id="experience"><div class="wrap experience-grid"><div><h2>Experience</h2></div><div class="experience-content"><div class="role-heading"><span class="eyebrow">MAY — JUNE 2026</span><span>Kanpur, India</span></div><h3>Embedded Systems / Firmware Intern</h3><p class="company">Invariance Automation Pvt. Ltd.</p><p class="company-note">An IIT Kanpur-incubated company</p><p>Worked across firmware, protocol design, and physical debugging to connect a Teensy 4.1 master with STM32F103 slave controllers over CAN.</p><ul><li>Traced a multi-week reception failure down to the driver level.</li><li>Migrated control from grblHAL to Marlin and extended it with binary remote-axis commands.</li><li>Studied and demonstrated FlexoAlign Studio to a customer at Kanpur Plastipack.</li></ul><a class="text-link" href="https://github.com/arpan130781/Can_Based_Control" target="_blank" rel="noopener noreferrer">See the work ↗</a></div></div></section>
-  <section class="section wrap" id="about"><div class="about-grid"><div><h2>About me</h2><p class="about-intro">I’m an Electrical Engineering undergraduate at VJTI Mumbai, pursuing a multidisciplinary minor in Electric Vehicles.</p><p>During my internship at Invariance Automation, I spent weeks tracking down why a board wasn’t receiving CAN messages. The problem turned out to be in the driver. Getting two boards to talk taught me how much can happen between sending a command and seeing a motor move.</p><p>I keep coming back to one question in my own projects. If a sensor starts giving a perfectly plausible but wrong reading, how can the controller tell? You can try that yourself in the <a class="text-link" href="project-chronosrt.html#experiment">ChronosRT cooling experiment</a>.</p><div class="education"><span class="eyebrow">VJTI MUMBAI · 2024–2028</span><strong>B.Tech, Electrical Engineering</strong><span>CGPA 8.88 / 10 · through semester 4</span></div></div><div class="toolbox"><h3>Tools & skills</h3><div><span>Code</span><p>C / C++ · Python · Embedded firmware</p></div><div><span>Hardware</span><p>STM32 · Teensy · ESP32 target · CAN bus</p></div><div><span>Build & model</span><p>PlatformIO · Marlin · grblHAL<br>MATLAB / Simulink · Fusion 360 · Ansys</p></div><div><span>Foundations</span><p>Electrical machines · Signals & systems<br>Network theory · Power systems</p></div></div></div><div class="beyond"><h3>Music & basketball</h3><p>I hold a senior diploma in Classical Indian Music on synthesizer and have performed at more than 20 school and community events. I have also won first and second place in Inter-DPS instrumental music competitions. Beyond the synthesizer, I play guitar, harmonica, and santoor.</p><p>In eighth grade I represented my school in Junior NBA. I played on the school basketball team in more than 15 inter-school tournaments.</p></div></section>
-  <section class="contact" id="contact"><div class="wrap"><h2>Get in touch</h2><p>Let’s talk embedded systems, control, or a project worth building.</p><a class="email" href="mailto:arpankailashgupta@gmail.com">arpankailashgupta@gmail.com <span aria-hidden="true">↗</span></a><div class="contact-links"><a href="https://github.com/arpan130781" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/arpan-kailash-gupta-a598762a1/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><button id="copy-email" type="button">Copy email</button><span id="copy-status" role="status" aria-live="polite"></span></div></div></section>
+  </div><div class="work-footer"><span>More of my work, including FairPrice, is on GitHub.</span><a class="text-link" href="https://github.com/arpan130781?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories ↗</a></div></section>
+  <section class="section wrap" id="about">
+    <div class="about-grid">
+      <div>
+        <h2>A bit more <em>about me</em></h2>
+        <p class="about-intro">I was born in Delhi and grew up in Faridabad. I went to DPS Greater Faridabad through Class 10, then spent my last two years of school at DPS Mathura Road.</p>
+        <p>In eighth grade I represented my school in Junior NBA. I played in more than 15 inter-school basketball tournaments. At VJTI, I also spent time with the brakes team at VJTI Racing.</p>
+        <p>I studied music outside school and have performed at more than 20 school and community events and won first and second place in Inter-DPS instrumental competitions. I play guitar, harmonica and santoor too.</p>
+        <p>If you’ve only tried the white keys on the <a class="inline" href="#music">keyboard above</a>, play <i>Sa</i>, the black key just to its right, then <i>Re</i>. The middle note is <i>komal Re</i> with Sa set to C.</p>
+      </div>
+<div class="profile"><div class="education"><span class="eyebrow">VJTI MUMBAI · 2024–2028</span><strong>B.Tech, Electrical Engineering</strong><span>Multidisciplinary minor in Electric Vehicles</span><span>CGPA 8.88 / 10 · through semester 4</span></div><div class="toolbox"><h3>Tools & skills</h3><div><span>Code</span><p>C / C++ · Python · Embedded firmware</p></div><div><span>Hardware</span><p>STM32 · Teensy · ESP32 target · CAN bus</p></div><div><span>Build & model</span><p>PlatformIO · Marlin · grblHAL<br>MATLAB / Simulink · Fusion 360 · Ansys</p></div><div><span>Foundations</span><p>Electrical machines · Signals & systems<br>Network theory · Power systems</p></div></div></div></div>
+  </section>
+  <section class="contact" id="contact"><div class="wrap"><h2>Write to me</h2><p>If you’ve worked on a similar problem, I’d like to hear how you solved it.</p><a class="email" href="mailto:arpankailashgupta@gmail.com">arpankailashgupta@gmail.com <span aria-hidden="true">↗</span></a><div class="contact-links"><a href="https://github.com/arpan130781" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/arpan-kailash-gupta-a598762a1/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><button id="copy-email" type="button">Copy email</button><span id="copy-status" role="status" aria-live="polite"></span></div></div></section>
 </main><footer class="wrap footer"><span>© <span id="year">2026</span> Arpan Kailash Gupta</span><a href="#">Back to top ↑</a></footer>
 </body></html>

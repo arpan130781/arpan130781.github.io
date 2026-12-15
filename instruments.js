@@ -29,7 +29,7 @@ function paper(canvas) {
   const ink = dark ? '#f1ede1' : '#202a2c';
   const red = dark ? '#ff9369' : '#c83b14';
   const blue = dark ? '#81cded' : '#145e91';
-  const grid = dark ? '#40504b' : '#ccd2c7';
+  const grid = dark ? '#51617d' : '#ccd2c7';
   function line(points, color = ink, width = 1.5, dash = []) {
     c.beginPath();
     points.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
@@ -106,12 +106,72 @@ function synth() {
   document.addEventListener('visibilitychange',sync);
   reduced.addEventListener('change', () => { frozen = reduced.matches; sync(); });
   pause.onclick = () => { frozen = !frozen; sync(); };
+  const phrase = document.querySelector('#phrase');
+  const score = document.querySelector('#score');
+  const scale = [0,1,2, 1,2,3, 2,3,4];
+  const cues = scale.map((n,i) => {
+    const note = document.createElement('span');
+    note.textContent = names[n];
+    if(i%3===2) note.className='beat';
+    return note;
+  });
+  score.replaceChildren(...cues);
+  const planet=document.querySelector('.orbit');
+  const lessonStatus=document.querySelector('#lesson-status');
+  const heavens=document.querySelector('.starlight');
+  let stepTimer, progress=0;
+  function setLesson(running) {
+    phrase.textContent=running?'Stop exercise':'Play exercise';
+    planet.querySelector('span').textContent=running?'Stop music':'Play the stars';
+    planet.setAttribute('aria-label',running?'Stop music':'Play a sargam phrase in the sky');
+    [planet,phrase].forEach(el=>el.setAttribute('aria-pressed',String(running)));
+  }
+  function followNote(key) {
+    stopLesson();
+    if (natural[scale[progress]]===key) progress++;
+    else progress=key===natural[0]?1:0;
+    cues.forEach((el,j)=>el.setAttribute('aria-current',String(j<progress)));
+    if (progress===scale.length) {
+      lessonStatus.textContent='You played the whole phrase.';
+      progress=0;
+    } else lessonStatus.textContent='Next note · '+names[scale[progress]];
+  }
+  function stopLesson() {
+    clearTimeout(stepTimer);
+    setLesson(false);
+    cues.forEach(el=>el.removeAttribute('aria-current'));
+  }
+  function runLesson(i) {
+    if(i===scale.length || document.hidden) return stopLesson();
+    const n=scale[i];
+    cues.forEach((el,j)=>el.setAttribute('aria-current',String(i===j)));
+    play(natural[n],steps[n],names[n]+' · '+notes[n]);
+    stepTimer=setTimeout(()=>runLesson(i+1),i%3===2 ? 680 : 400);
+  }
+  phrase.onclick=()=>{
+    if(phrase.getAttribute('aria-pressed')==='true') return stopLesson();
+    setLesson(true);
+    progress=0;
+    lessonStatus.textContent='';
+    runLesson(0);
+  };
+  planet.onclick=()=>phrase.click();
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) stopLesson(); });
   function play(key, semitone, name) {
     currentKey?.classList.remove('selected');
     currentKey = key;
     key.classList.add('selected');
     hz = 440 * 2 ** ((semitone-9)/12);
     pitch.textContent = name + ' · ' + hz.toFixed(1) + ' Hz';
+    if (!reduced.matches) {
+      const spark = document.createElement('i');
+      spark.className = 'spark';
+      spark.setAttribute('aria-hidden','true');
+      spark.style.left = (52+semitone*3.6)+'%';
+      spark.style.top = (12+Math.sin(semitone*1.56)*5+semitone%4*3)+'%';
+      heavens.append(spark);
+      spark.addEventListener('animationend',()=>spark.remove(),{once:true});
+    }
     paint();
     const ctx = soundContext();
     if (!ctx) return;
@@ -131,7 +191,7 @@ function synth() {
     const key = document.createElement('button');
     key.type = 'button';
     key.setAttribute('aria-label','Play '+name);
-    key.onclick = () => play(key,step,name);
+    key.onclick = () => { followNote(key); play(key,step,name); };
     if (position) {
       key.className = 'sharp';
       key.style.left = position*12.5+'%';

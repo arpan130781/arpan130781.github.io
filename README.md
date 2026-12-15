@@ -5,7 +5,7 @@ The homepage and six project guides run as static files on GitHub Pages. No buil
 ## Publish or update
 
 1. Open the `arpan130781.github.io` repository or create a public repository with that name. A separate project repository works too.
-2. Extract the ZIP and upload the **contents** of `arpan-portfolio` at the repository root. Check that `index.html`, six `project-*.html` files, `styles.css`, `theme.js`, `script.js`, **`instruments.js`**, `favicon.svg` and `.nojekyll` are together. Keep the filename capitalization unchanged.
+2. Extract the ZIP and upload the **contents** of `arpan-portfolio` at the repository root. Check that `index.html`, six `project-*.html` files, `styles.css`, `theme.js`, `script.js`, **`instruments.js`**, `favicon.svg`, `mumbai.webp`, `bench.svg`, `chronos-frozen.png`, `foc-offset.png` and `.nojekyll` are together. Keep the filename capitalization unchanged.
 3. Commit to `main`. For an existing Pages site that already publishes from this branch and folder, wait for deployment.
 4. For a new site, open **Settings → Pages**. Select **Deploy from a branch**, **main** and **/(root)**. Save and wait for the deployment to finish.
 5. Open the URL shown under Pages and try a note on the keyboard. Follow a project’s **Full guide** link and check that the simulation appears there too.
@@ -24,7 +24,7 @@ Open `index.html` in your browser. For a local server, run `python3 -m http.serv
 
 ## Trying the instruments
 
-Play the white keys with A S D F G H J K or click any key. Sa is set to C4. The three-phase view shows three sine waves 120 degrees apart and plays one sine tone. Pause the trace to inspect its shape. Reduced motion starts the trace paused. Audio only starts on request.
+Select the planet to hear the sargam exercise. Play the white keys with A S D F G H J K or click any key. Sa is set to C4. To play the exercise back, press A S D, S D F, D F G. The notes light up as you go. The three-phase view shows three sine waves 120 degrees apart and plays one sine tone. Pause the trace to inspect its shape. Reduced motion starts the trace paused. Audio only starts on request.
 
 | Project | Experiment | Simplification |
 | --- | --- | --- |
@@ -36,3 +36,11 @@ Play the white keys with A S D F G H J K or click any key. Sa is set to C4. The 
 | REQUIEM | Compare the noisy melody and filtered output at different cutoffs. | A generated signal and two cascaded low-pass stages illustrate filtering. The speech model is not loaded. |
 
 The plots are teaching examples. Repository results in the guides are attributed to their sources. The browser does not rerun firmware, RTL, MATLAB or trained models. Content is edited by hand. The CV, private credentials and phone number are not bundled.
+
+
+## Artwork and project figures
+
+The homepage uses a fictional illustration of the Mumbai skyline. The board sketch is an overview of the test setup. The two plots in the project guides are originals from my public simulations.
+
+- [ChronosRT · E34 frozen sensor monitor](https://github.com/arpan130781/ChronosRT/blob/main/results/plots/fig31_frozen_sensor_monitor.png)
+- [Sensorless FOC · phase A offset](https://github.com/arpan130781/Sensorless_FOC_Fault_Tolerant_Observer_for_Motors/blob/main/docs/figures/test_graph_offset_a.png)

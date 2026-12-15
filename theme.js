@@ -10,7 +10,7 @@
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === 'dark' ? '#171e1a' : '#f4f3ed';
+    if (meta) meta.content = theme === 'dark' ? '#0e1426' : '#f7f3e9';
     document.querySelectorAll('.theme-toggle').forEach(button => {
       button.textContent = theme === 'dark' ? 'Light theme' : 'Dark theme';
       button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
