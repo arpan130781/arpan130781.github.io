@@ -56,6 +56,7 @@
     players=[];
     all('.listening').forEach(b=>{b.classList.remove('listening');b.textContent=b.dataset.caption;});
   }
+  document.addEventListener('arcade-open',stopAudio);
   function listen(button,events) {
     const active=button.classList.contains('listening');
     stopAudio();
@@ -89,7 +90,7 @@
   if(work){
     const map=document.createElement('div');
     map.className='note-map';
-    map.innerHTML='<div class="collection"><strong>My project games</strong><span id="tally"></span></div><div class="stops">'+games.map(g=>'<button data-play="'+g.i+'" title="'+g.project+'">'+icon(g.i)+'<span>'+notes[g.i]+'</span></button>').join('')+'</div><button class="hearnotes"></button>';
+    map.innerHTML='<div class="collection"><strong>Practice puzzles</strong><span id="tally"></span></div><div class="stops">'+games.map(g=>'<button data-play="'+g.i+'" title="'+g.project+'">'+icon(g.i)+'<span>'+notes[g.i]+'</span></button>').join('')+'</div><button class="hearnotes"></button>';
     $('.section-heading',work).after(map);
     $('.hearnotes').onclick=reward;
   }
@@ -99,13 +100,13 @@
     launch.type='button';
     launch.className='launch-game';
     launch.dataset.play=game.i;
-    launch.innerHTML=icon(game.i)+'<span><small>'+game.project+'</small><b>'+game.title+'</b></span><span class="play-label"></span>';
+    launch.innerHTML=icon(game.i)+'<span><small>'+'Practice · '+game.project+'</small><b>'+game.title+'</b></span><span class="play-label"></span>';
     lab.prepend(launch);
   });
   function refreshScores(){
     all('[data-play]').forEach(b=>{
       const g=games[+b.dataset.play],score=scores[g.i];
-      const word=score===3?'Replay':score?'Resume':'Play';
+      const word=score===3?'Replay':score?'Resume':'Try';
       b.setAttribute('aria-label',word+' '+g.title+' · '+g.project);
       b.setAttribute('aria-haspopup','dialog');
       b.classList.toggle('earned',score===3);

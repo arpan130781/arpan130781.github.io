@@ -1,12 +1,12 @@
 # Arpan Kailash Gupta — portfolio
 
-The homepage and six project guides run as static files on GitHub Pages. No build or package installation is needed.
+[Visit Arpan’s World](https://arpan130781.github.io/) for a playable Mumbai waterfront, seven arcade games, a synthesizer, six project guides and eighteen practice rounds. It runs as static files on GitHub Pages with no build step.
 
 ## Publish or update
 
-1. Open the `arpan130781.github.io` repository or create a public repository with that name. A separate project repository works too.
-2. Extract the ZIP and upload the **contents** of `arpan-portfolio` at the repository root. Check that `index.html`, six `project-*.html` files, `styles.css`, `theme.js`, `script.js`, `instruments.js`, `games.js`, `motion.js`, `arcade.css`, `favicon.svg`, `mumbai.webp`, `bench.svg`, `chronos-frozen.png`, `foc-offset.png` and `.nojekyll` are together. Keep the filename capitalization unchanged.
-3. Commit to `main`. For an existing Pages site that already publishes from this branch and folder, wait for deployment.
+1. Clone the repository and keep the assets, scripts, stylesheets and seven HTML files together in the root directory.
+2. Preview locally. Run `node tests/arcade.cjs` to check sensor faults, power limits, all three flight courses and ten runs of each real-time game. Node is only needed for the tests.
+3. Commit your changes and push to `main`. For the existing site, wait for the Pages workflow to finish.
 4. For a new site, open **Settings → Pages**. Select **Deploy from a branch**, **main** and **/(root)**. Save and wait for the deployment to finish.
 5. Open the URL shown under Pages and try a note on the keyboard. Follow a project’s **Full guide** link and check that the simulation appears there too.
 
@@ -40,16 +40,34 @@ The plots are teaching examples. Repository results in the guides are attributed
 
 ## Artwork and project figures
 
-The homepage uses a fictional illustration of the Mumbai skyline. The board sketch is an overview of the test setup. The two plots in the project guides are originals from my public simulations.
+The city is a fictional pixel-art interpretation of Mumbai. The two map illustrations, `worli-day.webp` and `worli-night.webp`, use the same landmarks so the day and night views can crossfade. The About section uses `mumbai.webp`. The arcade uses a local copy of [Jersey 10](https://github.com/google/fonts/tree/main/ofl/jersey10) under the SIL Open Font License in `OFL.txt`. The board sketch is an overview of the test setup. The two plots in the project guides are originals from my public simulations.
 
 - [ChronosRT · E34 frozen sensor monitor](https://github.com/arpan130781/ChronosRT/blob/main/results/plots/fig31_frozen_sensor_monitor.png)
 - [Sensorless FOC · phase A offset](https://github.com/arpan130781/Sensorless_FOC_Fault_Tolerant_Observer_for_Motors/blob/main/docs/figures/test_graph_offset_a.png)
 
 
-## Project games
+## Arcade
 
-Select a note in the Projects section or press Play above any simulation. Each game has three untimed rounds, hints, feedback and a replay option. Completed rounds are saved in the current browser under `arpan.games.1` when local storage is available. No account or server is involved.
+Select a building, swipe the map on mobile, or use the arrow keys while the map has focus. The ringed planet plays the sargam phrase. Choose Random game or browse the shelf to see the games in action. Each project guide has a game button above its simulation.
+
+| Game | Objective | Keyboard |
+| --- | --- | --- |
+| [CAN Runner](https://arpan130781.github.io/#play-0) | Match packet IDs at 12 gates and dodge interference. | Left and right arrows |
+| [Heatwave](https://arpan130781.github.io/#play-1) | Keep the enclosure close to 35 °C through sensor failures. | Left and right arrows, B for backup |
+| [Phase Chase](https://arpan130781.github.io/#play-2) | Track the moving target through reversals and dropouts. | Hold left or right |
+| [Vector Pilot](https://arpan130781.github.io/#play-3) | Collect cells and dock with zero drift on three courses. | 1–6 thrust, 0 coast, Space to move, R to reset a course |
+| [Grid Rush](https://arpan130781.github.io/#play-4) | Charge departing cars without overloading the feeder. | 1–3 select bays, V verifies the meter |
+| [Signal Club](https://arpan130781.github.io/#play-5) | Play the melody as the tempo rises and let the noise pass. | D F J K |
+| [Seaside Hoops](https://arpan130781.github.io/#play-6) | Make five baskets in ten shots on the waterfront court. | Left and right for angle, up and down for power, Space to shoot |
+
+All games include on-screen controls. Press P to pause or resume and Escape to close. Six games support Relaxed, Normal and Turbo speeds. Vector Pilot is turn-based. Best scores, cleared games, sound and speed are saved locally when storage is available. The arcade models use simplified rules to explain one idea per project.
+
+`engine.js` implements the rules at 120 simulation steps per second. `sprites.js` draws the scenes. `play.js` manages controls, sound, previews, game state and scores. `city.js` handles map navigation and ambient motion. `world.css` styles the city, day and night transitions, and arcade.
+
+## Practice puzzles
+
+Select a note in Projects or open Practice puzzle from a game. Each project has three untimed rounds, hints, feedback and a replay option. Completed rounds are saved in the current browser under `arpan.games.1` when local storage is available. No account or server is involved.
 
 The six games cover byte order, single-step cooling, phase-current reconstruction, inverter switching costs, charger allocation and audio mixing. The models simplify each decision for teaching. The final audio puzzle uses a note and a hum on one shared channel to demonstrate why filtering can affect both. Finishing the six games unlocks a short synthesizer tune.
 
-`games.js` holds the game rules, audio, progression and dialogs. `motion.js` controls section entrances, click feedback, reading progress and the basketball shot. `arcade.css` styles them. The site respects the system reduced-motion setting.
+`games.js` holds the game rules, audio, progression and dialogs. `motion.js` controls section entrances, click feedback and reading progress. `arcade.css` styles them. The site respects the system reduced-motion setting.
