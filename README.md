@@ -5,7 +5,7 @@ The homepage and six project guides run as static files on GitHub Pages. No buil
 ## Publish or update
 
 1. Open the `arpan130781.github.io` repository or create a public repository with that name. A separate project repository works too.
-2. Extract the ZIP and upload the **contents** of `arpan-portfolio` at the repository root. Check that `index.html`, six `project-*.html` files, `styles.css`, `theme.js`, `script.js`, **`instruments.js`**, `favicon.svg`, `mumbai.webp`, `bench.svg`, `chronos-frozen.png`, `foc-offset.png` and `.nojekyll` are together. Keep the filename capitalization unchanged.
+2. Extract the ZIP and upload the **contents** of `arpan-portfolio` at the repository root. Check that `index.html`, six `project-*.html` files, `styles.css`, `theme.js`, `script.js`, `instruments.js`, `games.js`, `motion.js`, `arcade.css`, `favicon.svg`, `mumbai.webp`, `bench.svg`, `chronos-frozen.png`, `foc-offset.png` and `.nojekyll` are together. Keep the filename capitalization unchanged.
 3. Commit to `main`. For an existing Pages site that already publishes from this branch and folder, wait for deployment.
 4. For a new site, open **Settings → Pages**. Select **Deploy from a branch**, **main** and **/(root)**. Save and wait for the deployment to finish.
 5. Open the URL shown under Pages and try a note on the keyboard. Follow a project’s **Full guide** link and check that the simulation appears there too.
@@ -44,3 +44,12 @@ The homepage uses a fictional illustration of the Mumbai skyline. The board sket
 
 - [ChronosRT · E34 frozen sensor monitor](https://github.com/arpan130781/ChronosRT/blob/main/results/plots/fig31_frozen_sensor_monitor.png)
 - [Sensorless FOC · phase A offset](https://github.com/arpan130781/Sensorless_FOC_Fault_Tolerant_Observer_for_Motors/blob/main/docs/figures/test_graph_offset_a.png)
+
+
+## Project games
+
+Select a note in the Projects section or press Play above any simulation. Each game has three untimed rounds, hints, feedback and a replay option. Completed rounds are saved in the current browser under `arpan.games.1` when local storage is available. No account or server is involved.
+
+The six games cover byte order, single-step cooling, phase-current reconstruction, inverter switching costs, charger allocation and audio mixing. The models simplify each decision for teaching. The final audio puzzle uses a note and a hum on one shared channel to demonstrate why filtering can affect both. Finishing the six games unlocks a short synthesizer tune.
+
+`games.js` holds the game rules, audio, progression and dialogs. `motion.js` controls section entrances, click feedback, reading progress and the basketball shot. `arcade.css` styles them. The site respects the system reduced-motion setting.

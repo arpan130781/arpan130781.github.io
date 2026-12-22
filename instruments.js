@@ -156,6 +156,7 @@ function synth() {
     runLesson(0);
   };
   planet.onclick=()=>phrase.click();
+  document.addEventListener("arcade-open",stopLesson);
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) stopLesson(); });
   function play(key, semitone, name) {
     currentKey?.classList.remove('selected');
@@ -204,7 +205,7 @@ function synth() {
   currentKey.classList.add('selected');
   [1,2,4,5,6].forEach(i => addKey(notes[i-1][0]+' sharp 4',steps[i]-1,i));
   document.addEventListener('keydown', e => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || !visible || e.target.matches('input,select,textarea')) return;
+    if (document.querySelector("dialog[open]") || e.ctrlKey || e.metaKey || e.altKey || e.repeat || !visible || e.target.matches('input,select,textarea')) return;
     const index = shortcuts.indexOf(e.key.toLowerCase());
     if (index >= 0) natural[index].click();
   });

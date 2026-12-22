@@ -11,7 +11,10 @@
   <link rel="preload" as="image" href="mumbai.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
   <script src="theme.js"></script>
+  <link rel="stylesheet" href="arcade.css">
   <script defer src="instruments.js"></script>
+  <script defer src="games.js"></script>
+  <script defer src="motion.js"></script>
   <script src="script.js" defer></script>
 </head>
 <body class="home">
@@ -21,9 +24,9 @@
   <section class="sky" aria-labelledby="hero-title">
     <div class="hero-copy wrap">
       <h1 id="hero-title">Hi, I’m <em>Arpan.</em></h1>
-      <p class="intro">I’m a third-year electrical engineering student at VJTI Mumbai. I grew up in Faridabad, play the synthesizer and write firmware that makes motors move.</p>
+      <p class="intro">I’m a third-year electrical engineering student at VJTI Mumbai. I grew up in Faridabad. I play Indian classical music on the synthesizer and write firmware that makes motors move.</p>
       <div class="hero-actions">
-        <a class="text-link" href="#work">See my projects ↓</a>
+        <a class="text-link" href="#work">Play my projects ↓</a>
         <a class="text-link" href="https://github.com/arpan130781">GitHub ↗</a>
         <a class="text-link" href="https://www.linkedin.com/in/arpan-kailash-gupta-a598762a1/">LinkedIn ↗</a>
       </div>
@@ -34,7 +37,7 @@
   <section class="music wrap" id="music" aria-labelledby="music-title">
     <div class="lesson">
       <h2 id="music-title">Sa, Re, <em>Ga.</em></h2>
-      <p>I have a senior diploma in Indian classical music. My instrument is the synthesizer. Here’s a little exercise you can try with three fingers.</p>
+      <p>I earned a senior diploma in Indian classical music on the synthesizer. Here’s a three-finger exercise you can play on the little keyboard I’ve put together.</p>
       <p>Start on <i>Sa</i> and play three notes in a row. Move one key to the right and repeat. I’ve set <i>Sa</i> to C, so you can stay on the white keys.</p>
       <div class="exercise"><span id="score">Sa Re Ga &nbsp; Re Ga Ma &nbsp; Ga Ma Pa</span>
         <button id="phrase" type="button" aria-pressed="false">Play exercise</button>
@@ -81,7 +84,7 @@
   <section class="work wrap section" id="work">
     <div class="section-heading">
       <h2>Projects</h2>
-      <p>I’ve pulled out one small experiment from each project for you to try.</p>
+      <p>Pick a game. Each one earns a note on my keyboard. Collect all six to hear the tune.</p>
     </div><div class="filters" role="group" aria-label="Filter projects"><button class="active" data-filter="all" aria-pressed="true">All work <span>06</span></button><button data-filter="embedded" aria-pressed="false">Embedded</button><button data-filter="control" aria-pressed="false">Control & drives</button><button data-filter="simulation" aria-pressed="false">Simulation</button></div><p id="filter-status" class="sr-only" role="status" aria-live="polite">Showing all 6 projects</p>
   <div class="projects">
     <article class="project featured" data-category="embedded control">
@@ -136,7 +139,28 @@
         <p>I studied music outside school and have performed at more than 20 school and community events and won first and second place in Inter-DPS instrumental competitions. I play guitar, harmonica and santoor too.</p>
         <p>If you’ve only tried the white keys on the <a class="inline" href="#music">keyboard above</a>, play <i>Sa</i>, the black key just to its right, then <i>Re</i>. The middle note is <i>komal Re</i> with Sa set to C.</p>
       </div>
-<div class="profile"><div class="education"><span class="eyebrow">VJTI MUMBAI · 2024–2028</span><strong>B.Tech, Electrical Engineering</strong><span>Multidisciplinary minor in Electric Vehicles</span><span>CGPA 8.88 / 10 · through semester 4</span></div><div class="toolbox"><h3>Tools & skills</h3><div><span>Code</span><p>C / C++ · Python · Embedded firmware</p></div><div><span>Hardware</span><p>STM32 · Teensy · ESP32 target · CAN bus</p></div><div><span>Build & model</span><p>PlatformIO · Marlin · grblHAL<br>MATLAB / Simulink · Fusion 360 · Ansys</p></div><div><span>Foundations</span><p>Electrical machines · Signals & systems<br>Network theory · Power systems</p></div></div></div></div>
+<div class="profile">
+        <button type="button" class="court" aria-label="Shoot the basketball">
+          <svg viewBox="0 0 410 198" fill="none" aria-hidden="true">
+            <defs><pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.75" fill="#e9bd91" opacity=".24"/></pattern></defs>
+            <rect width="410" height="198" fill="#18243d"/><rect width="410" height="198" fill="url(#grain)"/>
+            <path d="M0 167H410V198H0Z" fill="#ba522e"/>
+            <path d="M0 167H410M235 168l-78 31m100-31 78 31M40 168l-47 12m413-10L4 195" stroke="#ffca92" stroke-width="1.4"/>
+            <path d="M87 112Q193 -49 299 51" stroke="#ffa86e" stroke-width="1.5" stroke-dasharray="3 6"/>
+            <path d="M380 166V59H360M363 22v64" stroke="#efd4b2" stroke-width="6"/>
+            <path d="M357 22v64" stroke="#ff8c56" stroke-width="3"/>
+            <path d="M364 60L380 89" stroke="#efd4b2" stroke-width="3"/>
+            <path class="netting" d="M299 77l8 36m40-36-7 36m-32-36 26 36m-14-36 23 27m-11-27 13 14m-37 22 29-36m-34 24 20-24m-21 14 10-14m6 36 27-32m-43 2 21 30" stroke="#e6d3b9" stroke-width="1.2"/>
+            <g class="basketball" transform="translate(52 145)" stroke="#1c2433" stroke-width="1.8">
+              <circle r="21" fill="#ff9250"/><path d="M-21 0h42M0-21V21M-13-16Q-2-1-13 16M13-16Q2-1 13 16" transform="rotate(-30)"/>
+            </g>
+            <path d="M296 77h64" stroke="#fd8b57" stroke-linecap="round" stroke-width="5"/>
+            <text x="23" y="31" fill="#ffcf9c" font-family="Georgia,serif" font-size="17" font-style="italic">Faridabad</text>
+            <text x="23" y="50" fill="#e6dac9" font-family="monospace" font-size="10" letter-spacing="1">JUNIOR NBA · CLASS VIII</text>
+          </svg>
+          <small>Take a shot ↗</small>
+        </button>
+        <div class="education"><span class="eyebrow">VJTI MUMBAI · 2024–2028</span><strong>B.Tech, Electrical Engineering</strong><span>Multidisciplinary minor in Electric Vehicles</span><span>CGPA 8.88 / 10 · through semester 4</span></div><div class="toolbox"><h3>Tools & skills</h3><div><span>Code</span><p>C / C++ · Python · Embedded firmware</p></div><div><span>Hardware</span><p>STM32 · Teensy · ESP32 target · CAN bus</p></div><div><span>Build & model</span><p>PlatformIO · Marlin · grblHAL<br>MATLAB / Simulink · Fusion 360 · Ansys</p></div><div><span>Foundations</span><p>Electrical machines · Signals & systems<br>Network theory · Power systems</p></div></div></div></div>
   </section>
   <section class="contact" id="contact"><div class="wrap"><h2>Write to me</h2><p>If you’ve worked on a similar problem, I’d like to hear how you solved it.</p><a class="email" href="mailto:arpankailashgupta@gmail.com">arpankailashgupta@gmail.com <span aria-hidden="true">↗</span></a><div class="contact-links"><a href="https://github.com/arpan130781" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/arpan-kailash-gupta-a598762a1/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><button id="copy-email" type="button">Copy email</button><span id="copy-status" role="status" aria-live="polite"></span></div></div></section>
 </main><footer class="wrap footer"><span>© <span id="year">2026</span> Arpan Kailash Gupta</span><a href="#">Back to top ↑</a></footer>
