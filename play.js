@@ -79,13 +79,13 @@
     $('.forward').onclick=()=>tiles.scrollBy({left:tiles.firstChild.offsetWidth+18,behavior:quiet.matches?'instant':'smooth'});
     $('.backward').onclick=()=>tiles.scrollBy({left:-tiles.firstChild.offsetWidth-18,behavior:quiet.matches?'instant':'smooth'});
   }
-  all('.lab').forEach(lab=>{
+  all('.experiment .lab').forEach(lab=>{
     const i=names.indexOf(lab.dataset.model);
     if(i<0)return;
     const launch=document.createElement('button');
     launch.className='full-game';launch.dataset.launch=i;
-    launch.innerHTML='<span>Play '+list[i].name+'</span><span>Arcade ↗</span>';
-    lab.prepend(launch);
+    launch.textContent='Play '+list[i].name;
+    $('.guide-extras').prepend(launch);
   });
   const key=(id,m=mode)=>id+'-'+(id===3?'turn':m);
   function scores(){
@@ -258,7 +258,7 @@
   $('.practice').onclick=()=>{
     const id=game.index;
     overlay.close();
-    const b=$('.lab[data-model="'+names[id]+'"] [data-play]')||$('.stops [data-play="'+id+'"]');
+    const b=$('[data-play="'+id+'"]');
     if(b)b.click();else location.href='project-'+names[id]+'.html#practice';
   };
   $('.retry-run').onclick=ready;
@@ -295,8 +295,7 @@
   all('[data-launch]').forEach(b=>b.onclick=()=>launch(+b.dataset.launch));
   const surprise=$('#surprise');
   if(surprise)surprise.onclick=()=>launch(Math.floor(Math.random()*7));
-  $('.court')?.addEventListener('click',()=>launch(6));
-  if(location.hash==='#practice')$('.lab [data-play]')?.click();
+  if(location.hash==='#practice')$('.guide-extras [data-play]')?.click();
   function deepLink(){
     if(location.hash.match(/^#play-[0-6]$/))launch(+location.hash.slice(-1));
   }

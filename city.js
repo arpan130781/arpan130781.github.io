@@ -25,9 +25,6 @@
   document.querySelectorAll('.pan button').forEach((b,i)=>b.onclick=()=>{
     port.scrollBy({left:(i?1:-1)*port.clientWidth,behavior:quiet.matches?'instant':'smooth'});
   });
-  const planet=$('.planet-song'),orbit=$('.orbit');
-  planet.onclick=()=>orbit.click();
-  new MutationObserver(()=>planet.setAttribute('aria-label',orbit.getAttribute('aria-label'))).observe(orbit,{attributes:true,attributeFilter:['aria-label']});
   // Paint small moving details in the same coordinate space as the two maps.
   const c=$('#weather').getContext('2d');
   const rect=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.floor(x),Math.floor(y),w,h);};

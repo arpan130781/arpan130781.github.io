@@ -12,9 +12,9 @@
     html.dataset.theme=theme;
     html.style.colorScheme=theme;
     const meta=document.querySelector('meta[name="theme-color"]');
-    if(meta)meta.content=theme==='dark'?'#101733':'#fff4da';
+    if(meta)meta.content=theme==='dark'?'#10171f':'#f8fafb';
     document.querySelectorAll('.theme-toggle').forEach(button=>{
-      button.textContent=theme==='dark'?'Day':'Night';
+      button.title=theme==='dark'?'Light theme':'Dark theme';
       button.setAttribute('aria-label','Switch to '+(theme==='dark'?'light':'dark')+' theme');
       button.setAttribute('aria-pressed',String(theme==='dark'));
     });

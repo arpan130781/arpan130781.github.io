@@ -116,13 +116,12 @@ function synth() {
     return note;
   });
   score.replaceChildren(...cues);
-  const planet=document.querySelector('.orbit');
+  const planet=document.querySelector('.planet-song');
   const lessonStatus=document.querySelector('#lesson-status');
-  const heavens=document.querySelector('.starlight');
   let stepTimer, progress=0;
   function setLesson(running) {
     phrase.textContent=running?'Stop exercise':'Play exercise';
-    planet.querySelector('span').textContent=running?'Stop music':'Play the stars';
+    planet.title=running?'Stop music':'Play a sargam phrase';
     planet.setAttribute('aria-label',running?'Stop music':'Play a sargam phrase in the sky');
     [planet,phrase].forEach(el=>el.setAttribute('aria-pressed',String(running)));
   }
@@ -164,15 +163,6 @@ function synth() {
     key.classList.add('selected');
     hz = 440 * 2 ** ((semitone-9)/12);
     pitch.textContent = name + ' · ' + hz.toFixed(1) + ' Hz';
-    if (!reduced.matches) {
-      const spark = document.createElement('i');
-      spark.className = 'spark';
-      spark.setAttribute('aria-hidden','true');
-      spark.style.left = (52+semitone*3.6)+'%';
-      spark.style.top = (12+Math.sin(semitone*1.56)*5+semitone%4*3)+'%';
-      heavens.append(spark);
-      spark.addEventListener('animationend',()=>spark.remove(),{once:true});
-    }
     paint();
     const ctx = soundContext();
     if (!ctx) return;
@@ -543,4 +533,3 @@ function mountLab(lab) {
 }
 if (document.querySelector('#trace')) synth();
 document.querySelectorAll('.lab').forEach(mountLab);
-

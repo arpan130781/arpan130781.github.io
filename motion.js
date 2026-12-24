@@ -23,19 +23,19 @@
     const appear=new IntersectionObserver(entries=>{
       for(const {target,isIntersecting} of entries) {
         if(!isIntersecting)continue;
-        if(!quiet.matches && !target.matches(':target') && target.getBoundingClientRect().top>0){
-          target.animate([{opacity:.12,translate:'0 22px'},{opacity:1,translate:'0 0'}],
-            {duration:520,easing:'cubic-bezier(.19,.8,.28,1)'});
+        if(!quiet.matches && !target.matches(':target') && target.getBoundingClientRect().top>innerHeight*.75){
+          target.animate([{opacity:.55,translate:'0 9px'},{opacity:1,translate:'0 0'}],
+            {duration:340,easing:'cubic-bezier(.19,.8,.28,1)'});
         }
         appear.unobserve(target);
       }
     },{threshold:0});
-    document.querySelectorAll('.shelf-top,.tiles,.hero-copy,.lesson,.instrument,.story-copy,.bench,.note-map,.project,.about-grid>div,.contact .wrap,.experiment,.case-content section,.result').forEach(el=>appear.observe(el));
+    document.querySelectorAll('.shelf-top,.tiles,.lesson,.instrument,.story-copy,.bench,.note-map,.project,.about-grid>div,.contact .wrap,.experiment,.case-content section,.result').forEach(el=>appear.observe(el));
   }
   document.addEventListener('click',e=>{
     if(quiet.matches || !(e.target instanceof Element))return;
     const target=e.target.closest('button,a');
-    if(!target||target.disabled)return;
+    if(!target||target.disabled||!target.closest('#games,dialog'))return;
     if(target.closest('dialog,.pin')){
       target.animate([{scale:.95},{scale:1}],{duration:180,easing:'ease-out'});
       return;

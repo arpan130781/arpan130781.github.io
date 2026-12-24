@@ -86,22 +86,22 @@
     const melody=count()===6?[0,1,2,1,2,3,2,3,4,3,4,5,4,5,6,7,4,2,0]:games.filter(g=>scores[g.i]===3).map(g=>g.i);
     listen(e.currentTarget,melody.map((i,k)=>[pitches[i],k*.22,k===melody.length-1 ? .85 : .43,.095,'triangle']));
   }
-  const work=$('#work');
+  const work=$('#puzzles');
   if(work){
     const map=document.createElement('div');
     map.className='note-map';
     map.innerHTML='<div class="collection"><strong>Practice puzzles</strong><span id="tally"></span></div><div class="stops">'+games.map(g=>'<button data-play="'+g.i+'" title="'+g.project+'">'+icon(g.i)+'<span>'+notes[g.i]+'</span></button>').join('')+'</div><button class="hearnotes"></button>';
-    $('.section-heading',work).after(map);
+    work.append(map);
     $('.hearnotes').onclick=reward;
   }
-  all('.lab').forEach(lab=>{
+  all('.experiment .lab').forEach(lab=>{
     const game=games.find(g=>g.id===lab.dataset.model);
     const launch=document.createElement('button');
     launch.type='button';
     launch.className='launch-game';
     launch.dataset.play=game.i;
-    launch.innerHTML=icon(game.i)+'<span><small>'+'Practice · '+game.project+'</small><b>'+game.title+'</b></span><span class="play-label"></span>';
-    lab.prepend(launch);
+    launch.innerHTML=icon(game.i)+'<span>Practice puzzle</span><span class="play-label"></span>';
+    $('.guide-extras').append(launch);
   });
   function refreshScores(){
     all('[data-play]').forEach(b=>{

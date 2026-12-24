@@ -1,6 +1,6 @@
 # Arpan Kailash Gupta — portfolio
 
-[Visit Arpan’s World](https://arpan130781.github.io/) for a playable Mumbai waterfront, seven arcade games, a synthesizer, six project guides and eighteen practice rounds. It runs as static files on GitHub Pages with no build step.
+[Visit my portfolio](https://arpan130781.github.io/) to explore my electrical engineering projects and my internship at Invariance Automation. The homepage opens with three projects, followed by Experience, About, Arcade and Contact. **View all (6)** reveals the full set of projects and filters. The site runs as static files on GitHub Pages with no build step.
 
 ## Publish or update
 
@@ -8,7 +8,7 @@
 2. Preview locally. Run `node tests/arcade.cjs` to check sensor faults, power limits, all three flight courses and ten runs of each real-time game. Node is only needed for the tests.
 3. Commit your changes and push to `main`. For the existing site, wait for the Pages workflow to finish.
 4. For a new site, open **Settings → Pages**. Select **Deploy from a branch**, **main** and **/(root)**. Save and wait for the deployment to finish.
-5. Open the URL shown under Pages and try a note on the keyboard. Follow a project’s **Full guide** link and check that the simulation appears there too.
+5. Open the URL shown under Pages. Try **Demo**, follow **View project** and check that **All projects** returns to the full list. Test the theme switch and the four activities in Arcade.
 
 [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
@@ -20,11 +20,11 @@ Open `index.html` in your browser. For a local server, run `python3 -m http.serv
 - Each `project-*.html` contains a beginner guide with architecture, worked examples, limitations, future ideas and source links.
 - `instruments.js` implements the keyboard, Web Audio and the six experiments. Each experiment uses the same model on both pages, selected with the lab’s `data-model` attribute.
 - `styles.css` controls type, layout, plots and theme colors. Google Fonts has local fallbacks.
-- `script.js` handles category filtering, email copying and the footer year. `theme.js` follows the system theme until the visitor chooses one. It saves that choice locally when storage is available.
+- `script.js` handles the project list, demo dialogs, arcade panels, email copying and the footer year. `theme.js` follows the system theme until the visitor chooses one. It saves that choice locally when storage is available.
 
 ## Trying the instruments
 
-Select the planet to hear the sargam exercise. Play the white keys with A S D F G H J K or click any key. Sa is set to C4. To play the exercise back, press A S D, S D F, D F G. The notes light up as you go. The three-phase view shows three sine waves 120 degrees apart and plays one sine tone. Pause the trace to inspect its shape. Reduced motion starts the trace paused. Audio only starts on request.
+Open **Arcade → Synth** and select **Play exercise** to hear the sargam exercise. Play the white keys with A S D F G H J K or click any key. Sa is set to C4. To play the exercise back, press A S D, S D F, D F G. The notes light up as you go. The three-phase view shows three sine waves 120 degrees apart and plays one sine tone. Pause the trace to inspect its shape. Reduced motion starts the trace paused. Audio only starts on request.
 
 | Project | Experiment | Simplification |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ The plots are teaching examples. Repository results in the guides are attributed
 
 ## Artwork and project figures
 
-The city is a fictional pixel-art interpretation of Mumbai. The two map illustrations, `worli-day.webp` and `worli-night.webp`, use the same landmarks so the day and night views can crossfade. The About section uses `mumbai.webp`. The arcade uses a local copy of [Jersey 10](https://github.com/google/fonts/tree/main/ofl/jersey10) under the SIL Open Font License in `OFL.txt`. The board sketch is an overview of the test setup. The two plots in the project guides are originals from my public simulations.
+The city is a fictional pixel-art interpretation of Mumbai. The two map illustrations, `worli-day.webp` and `worli-night.webp`, use the same landmarks so the day and night views can crossfade. The six `cover-*.webp` images are AI-generated illustrations. The engineering results and their sources are in the individual project guides. The arcade uses a local copy of [Jersey 10](https://github.com/google/fonts/tree/main/ofl/jersey10) under the SIL Open Font License in `OFL.txt`. The board sketch is an overview of the test setup. The two plots in the project guides are originals from my public simulations.
 
 - [ChronosRT · E34 frozen sensor monitor](https://github.com/arpan130781/ChronosRT/blob/main/results/plots/fig31_frozen_sensor_monitor.png)
 - [Sensorless FOC · phase A offset](https://github.com/arpan130781/Sensorless_FOC_Fault_Tolerant_Observer_for_Motors/blob/main/docs/figures/test_graph_offset_a.png)
@@ -48,7 +48,7 @@ The city is a fictional pixel-art interpretation of Mumbai. The two map illustra
 
 ## Arcade
 
-Select a building, swipe the map on mobile, or use the arrow keys while the map has focus. The ringed planet plays the sargam phrase. Choose Random game or browse the shelf to see the games in action. Each project guide has a game button above its simulation.
+Browse the games under **Arcade** just above Contact. Select **City map** to explore Mumbai. Click a building, swipe the map on mobile or use the arrow keys while the map has focus. The ringed planet plays the sargam exercise. Each project guide also links to its game and practice puzzle after the technical sections.
 
 | Game | Objective | Keyboard |
 | --- | --- | --- |
@@ -66,7 +66,7 @@ All games include on-screen controls. Press P to pause or resume and Escape to c
 
 ## Practice puzzles
 
-Select a note in Projects or open Practice puzzle from a game. Each project has three untimed rounds, hints, feedback and a replay option. Completed rounds are saved in the current browser under `arpan.games.1` when local storage is available. No account or server is involved.
+Select a note under **Arcade → Puzzles** or open **Practice puzzle** from a game. Each project has three untimed rounds, hints, feedback and a replay option. Completed rounds are saved in the current browser under `arpan.games.1` when local storage is available. No account or server is involved.
 
 The six games cover byte order, single-step cooling, phase-current reconstruction, inverter switching costs, charger allocation and audio mixing. The models simplify each decision for teaching. The final audio puzzle uses a note and a hum on one shared channel to demonstrate why filtering can affect both. Finishing the six games unlocks a short synthesizer tune.
 
